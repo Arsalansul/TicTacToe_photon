@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -7,8 +6,10 @@ public class Tile : MonoBehaviour, ITile, IPointerClickHandler
 {
     [SerializeField] private Image image;
     
-    public Vector2 Position { get; }
-    public event Action<ITile> OnClick;
+    public Vector2Int Position => position;
+    private Vector2Int position;
+    public int PlayerId => playerId;
+    private int playerId = -1;
     
     public void SetSprite(Sprite sprite)
     {
@@ -17,9 +18,7 @@ public class Tile : MonoBehaviour, ITile, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log($"clicked {transform.position}");
-        image.raycastTarget = false;
-        OnClick?.Invoke(this);
+        GameEvents.InvokeOnTileClick(this);
     }
     
     public void SetImageTransparency(float alphaValue)
@@ -27,5 +26,20 @@ public class Tile : MonoBehaviour, ITile, IPointerClickHandler
         Color currentColor = image.color;
         currentColor.a = alphaValue;
         image.color = currentColor;
+    }
+
+    public void SetInteractable(bool value)
+    {
+        image.raycastTarget = value;
+    }
+
+    public void SetPosition(Vector2Int position)
+    {
+        this.position = position;
+    }
+
+    public void SetPlayerId(int playerId)
+    {
+        this.playerId = playerId;
     }
 }
