@@ -9,6 +9,9 @@ public class Launcher : MonoBehaviourPunCallbacks
     void Start()
     {
         mainMenu.Hide();
+        
+        if (PhotonNetwork.IsConnected) return;
+        
         PhotonNetwork.AutomaticallySyncScene = true;
         PhotonNetwork.NickName = "player" + Random.Range(0, 999999);
         
@@ -54,6 +57,7 @@ public class Launcher : MonoBehaviourPunCallbacks
         if (PhotonNetwork.PlayerList.Length == 2 && PhotonNetwork.IsMasterClient)
         {
             PlayerState.instance.SetCurrentPhase(GamePhase.Play);
+            PhotonNetwork.CurrentRoom.IsOpen = false;
             PhotonNetwork.LoadLevel("Main");
         }
     }

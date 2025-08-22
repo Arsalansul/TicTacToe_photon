@@ -6,6 +6,7 @@ public static class GameEvents
     public static event Action<ITile, int> OnTileChange;
     public static event Action<UiRoomPanel> OnRoomPanelClick;
     public static event Action<int> OnGameOver;
+    public static event Action OnReturnToLobby;
 
     public static void InvokeOnTileClick(ITile tile)
     {
@@ -25,5 +26,10 @@ public static class GameEvents
     public static void InvokeOnGameOver(int playerId)
     {
         OnGameOver?.Invoke(playerId);
+    }
+    
+    public static void InvokeOnReturnToLobby()
+    {
+        OnReturnToLobby?.Invoke();
     }
 }

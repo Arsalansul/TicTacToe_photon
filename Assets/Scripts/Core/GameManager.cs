@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviourPunCallbacks
     {
         tilesManager.GenerateTiles();
         GameEvents.OnTileClick += OnTileClicked;
-        GameEvents.OnGameOver += OnGameOver;
+        GameEvents.OnReturnToLobby += OnReturnToLobby;
     }
 
     private void OnTileClicked(ITile tile)
@@ -41,14 +41,19 @@ public class GameManager : MonoBehaviourPunCallbacks
         GameEvents.InvokeOnTileChange(tilesManager.GetTile((Vector2)pos), (int)id);
     }
 
-    private void OnGameOver(int playerId)
+    public override void OnLeftRoom()
     {
-        Debug.Log($"Game Over {playerId}");
+        PhotonNetwork.LoadLevel("Lobby");
     }
 
+    private void OnReturnToLobby()
+    {
+        PhotonNetwork.LeaveRoom();
+    }
+    
     private void OnDestroy()
     {
         GameEvents.OnTileClick -= OnTileClicked;
-        GameEvents.OnGameOver -= OnGameOver;
+        GameEvents.OnReturnToLobby -= OnReturnToLobby;
     }
 }
